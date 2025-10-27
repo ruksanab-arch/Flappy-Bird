@@ -6,6 +6,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button jumpButton;
     [SerializeField] private Image birdImage;
     [SerializeField] private Image flagImage;
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private Button restartButton;
+
 
     public bool isGameActive = true;
     public float jumpForce = 75f;
@@ -18,6 +21,8 @@ public class GameManager : MonoBehaviour
     {
         Debug.Log("Start called.");
         jumpButton.onClick.AddListener(Clicked);
+        restartButton.onClick.AddListener(RestartGame);
+        gameOverPanel.SetActive(false);
     }
 
     void Clicked()
@@ -26,6 +31,12 @@ public class GameManager : MonoBehaviour
         // jump the bird using movetowards
         // birdImage.transform.position = Vector3.MoveTowards(birdImage.transform.position, birdImage.transform.position + new Vector3(0, jumpForce, 0), jumpForce);
         birdImage.transform.position += new Vector3(0, jumpForce, 0);
+    }
+
+    void RestartGame()
+    {
+        Debug.Log("Restarting game...");
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
     void Update()
